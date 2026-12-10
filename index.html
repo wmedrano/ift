@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Incremental Font Transfer (IFT) — Roboto Demo</title>
+    <meta
+      name="description"
+      content="Demonstration of W3C Incremental Font Transfer (IFT) using Roboto from Google Fonts with a distinct fallback font."
+    />
+
+    <!-- Experimental Google Fonts endpoint (initialized synchronously only when deep-linking directly to a sample) -->
+    <link id="google-fonts-ift" rel="stylesheet" crossorigin="anonymous" />
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const rawSample = (params.get("sample") || "").trim();
+        // Keep max sample count in sync with ROBOTO_SAMPLES.length in app.js
+        const sampleNum = /^\d+$/.test(rawSample) ? parseInt(rawSample, 10) : 0;
+        if (sampleNum < 1 || sampleNum > 6) return;
+
+        const mode = (params.get("mode") || "ift").trim().toLowerCase();
+        const link = document.getElementById("google-fonts-ift");
+        const query = "family=Roboto:wdth,wght@75..100,100..900";
+        if (mode === "unicode-range") {
+          link.href = "https://fonts.googleapis.com/css2?" + query;
+        } else if (mode !== "fallback") {
+          link.href = "https://fonts.sandbox.google.com/css2?" + query + "&is_ift=true";
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Top Header -->
+    <header>
+      <div class="header-inner">
+        <div class="header-title">
+          <h1><span>🔤</span> Incremental Font Transfer (IFT) — Roboto Demo</h1>
+          <p>Specimen text from the original W3C IFT demo, testing Google Fonts IFT serving</p>
+        </div>
+        <div class="endpoint-pill" title="Active Google Fonts CSS endpoint">
+          <span>Endpoint:</span>
+          <code id="endpoint-pill-code">fonts.sandbox.google.com/...&amp;is_ift=true</code>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Left Sidebar: Samples List -->
+      <nav class="sidebar" aria-label="Demo Samples">
+        <h2>Roboto Test Samples</h2>
+        <ul class="sample-list">
+          <li class="sidebar-setup-item">
+            <button type="button" class="sample-btn active" data-index="-1">
+              <span class="sample-num">Getting Started</span>
+              <span>How to Enable IFT</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sample-btn" data-index="0">
+              <span class="sample-num">Sample 1</span>
+              <span>Basic Latin</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sample-btn" data-index="1">
+              <span class="sample-num">Sample 2</span>
+              <span>Vietnamese Diacritics</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sample-btn" data-index="2">
+              <span class="sample-num">Sample 3</span>
+              <span>Cyrillic + Greek</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sample-btn" data-index="3">
+              <span class="sample-num">Sample 4</span>
+              <span>Cyrillic Kerning</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sample-btn" data-index="4">
+              <span class="sample-num">Sample 5</span>
+              <span>Small Caps (c2sc, smcp)</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sample-btn" data-index="5">
+              <span class="sample-num">Sample 6</span>
+              <span>Variable Design Space</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Main Content Area -->
+      <main class="content-pane">
+        <!-- Toolbar: Navigation & Font Switcher -->
+        <div class="toolbar">
+          <div class="stepper">
+            <button type="button" class="ctrl-btn" id="prev-btn" disabled>◄ Previous</button>
+            <button type="button" class="ctrl-btn primary" id="next-btn">Start Demo ►</button>
+            <span id="sample-counter" style="font-size: 0.85rem; color: var(--text-secondary); margin-left: 0.5rem;">
+              Setup
+            </span>
+          </div>
+
+          <!-- Font mode toggle to inspect rendering differences -->
+          <div class="font-toggle-group" title="Switch font rendering mode between IFT, Unicode Range Subset, and Fallback Only">
+            <button type="button" class="toggle-option active" data-mode="ift">
+              IFT
+            </button>
+            <button type="button" class="toggle-option" data-mode="unicode-range">
+              Unicode Range Subset
+            </button>
+            <button type="button" class="toggle-option" data-mode="fallback">
+              Fallback Only
+            </button>
+          </div>
+        </div>
+
+        <!-- Initial Setup / Enable Instructions View -->
+        <section id="setup-view" class="setup-card" aria-label="How to Enable IFT">
+          <div class="setup-header">
+            <div>
+              <span class="setup-eyebrow">Getting Started · Chromium Setup</span>
+              <h2 class="setup-title">How to Enable Incremental Font Transfer (IFT)</h2>
+            </div>
+          </div>
+
+          <div id="setup-status-banner" class="setup-status setup-status-pending" role="status">
+            <span class="setup-status-dot" aria-hidden="true">●</span>
+            <div>
+              <div id="setup-status-title" class="setup-status-title">Checking browser IFT support...</div>
+              <div id="setup-status-detail" class="setup-status-detail"></div>
+            </div>
+          </div>
+
+          <div class="setup-body">
+            <p class="setup-intro">
+              IFT is available behind an experimental flag in Chromium. Check
+              <span class="copy-code-wrap">
+                <code>chrome://version/</code>
+                <button type="button" class="copy-chip" data-copy="chrome://version/" aria-label="Copy chrome://version/">Copy</button>
+              </span>
+              — if it reports version <strong>159</strong> or newer, enable it with the steps below:
+            </p>
+
+            <h3 class="setup-subheading">Enable in Chromium</h3>
+            <ol class="setup-steps">
+              <li>
+                <div class="step-content">
+                  Open
+                  <span class="copy-code-wrap">
+                    <code>chrome://flags/#enable-experimental-web-platform-features</code>
+                    <button type="button" class="copy-chip" data-copy="chrome://flags/#enable-experimental-web-platform-features" aria-label="Copy chrome://flags/#enable-experimental-web-platform-features">Copy</button>
+                  </span>
+                  in a new tab.
+                </div>
+              </li>
+              <li>
+                <div class="step-content">
+                  Change <strong>Experimental Web Platform features</strong> to <strong>Enabled</strong>.
+                </div>
+              </li>
+              <li>
+                <div class="step-content">Click <strong>Relaunch</strong> to restart Chromium.</div>
+              </li>
+              <li>
+                <div class="step-content">Return to this page — the status banner above will turn green. Tada!</div>
+              </li>
+            </ol>
+
+            <p class="setup-note">
+              <strong>When you&rsquo;re done:</strong> Remember to set
+              <strong>Experimental Web Platform features</strong> back to <strong>Default</strong>
+              at
+              <span class="copy-code-wrap">
+                <code>chrome://flags/#enable-experimental-web-platform-features</code>
+                <button type="button" class="copy-chip" data-copy="chrome://flags/#enable-experimental-web-platform-features" aria-label="Copy flag URL to disable">Copy</button>
+              </span>
+              and relaunch, since this flag turns on all experimental Chromium web platform features across every site.
+            </p>
+
+            <div class="setup-limitations">
+              <h3 class="setup-subheading setup-limitations-heading">Still Missing (Known Limitations)</h3>
+              <ul class="setup-limitations-list">
+                <li>
+                  <strong>Font layout features:</strong> Not in the build yet — specifically,
+                  <strong>Small Caps (Sample 5)</strong> will not work as intended.
+                </li>
+                <li>
+                  <strong>Unexpected flashes of text:</strong> Due to lack of caching. Initial
+                  flashes while patches load are expected, but Chromium&rsquo;s background work may
+                  also unload and reload the font.
+                </li>
+                <li>
+                  <strong>Shaping &amp; network optimizations:</strong> Pending optimizations to
+                  text shaping and network fetching are not in this build yet.
+                </li>
+                <li>
+                  <strong>Dedicated flag:</strong> A dedicated <strong>Incremental Font Transfer</strong>
+                  flag (instead of <em>Experimental Web Platform features</em>) is still pending a
+                  Chromium release.
+                </li>
+              </ul>
+            </div>
+
+            <p class="setup-note">
+              <strong>Tip:</strong> Even without the flag enabled, you can compare <strong>Unicode Range Subset</strong> and <strong>Fallback Only</strong> modes. When IFT isn&rsquo;t supported in IFT mode (or in Fallback Only mode), the specimen intentionally renders in <em>Comic Sans</em> so it is unmistakable whether Roboto loaded.
+            </p>
+
+            <div class="setup-actions">
+              <button type="button" class="ctrl-btn primary setup-cta" id="start-demo-btn">
+                Start Demo: Sample 1 (Basic Latin) ►
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div id="sample-view" class="sample-view" hidden>
+          <!-- Explanatory Context Box (Rendered in Standard UI font) -->
+          <div class="info-card">
+            <div class="info-header">
+              <span>ℹ️</span>
+              <span id="info-header-title">About Sample 1: Basic Latin</span>
+            </div>
+            <div class="info-body" id="info-explanation">
+              <!-- Dynamically populated explanation -->
+            </div>
+          </div>
+
+          <!-- ==========================================================
+               THE LIVE DEMO SPECIMEN STAGE
+               This container is explicitly framed so it is crystal clear
+               that the text inside is the live demo specimen under test.
+               ========================================================== -->
+          <section class="specimen-stage" aria-label="Demo Specimen Stage">
+            <div class="stage-header">
+              <div class="stage-title-wrap">
+                <span class="stage-badge">Live Demo Specimen</span>
+                <span class="stage-heading" id="specimen-heading-title">Sample 1: Basic Latin</span>
+              </div>
+              <div id="font-status-indicator" class="active-font-indicator indicator-fallback">
+                <span>●</span>
+                <span id="font-status-text">Detecting active font...</span>
+              </div>
+            </div>
+
+            <div class="stage-body">
+              <!-- Specimen Title Area -->
+              <div class="specimen-section">
+                <div class="specimen-label-row">
+                  <span class="specimen-label">Specimen Headline</span>
+                  <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <span id="title-font-detected" class="specimen-tag" style="color: var(--color-blue); font-weight: 600;">Font: detecting...</span>
+                    <span class="specimen-tag" id="title-tag">font-weight: 100</span>
+                  </div>
+                </div>
+                <h2 id="demo-title" class="specimen-title specimen-text font-mode-ift">
+                  <!-- Title inserted here -->
+                </h2>
+              </div>
+
+              <!-- Specimen Paragraph Area -->
+              <div class="specimen-section">
+                <div class="specimen-label-row">
+                  <span class="specimen-label">Specimen Body Text</span>
+                  <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <span id="para-font-detected" class="specimen-tag" style="color: var(--color-blue); font-weight: 600;">Font: detecting...</span>
+                    <span class="specimen-tag" id="paragraph-tag">font-weight: 400</span>
+                  </div>
+                </div>
+                <div id="demo-paragraph" class="specimen-paragraph specimen-text font-mode-ift">
+                  <!-- Paragraph text inserted here -->
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Technical Details & Transfer Metrics -->
+        <aside class="metrics-card">
+          <h3>Diagnostic &amp; Network Info</h3>
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-title">Target Web Font</div>
+              <div class="metric-value" id="target-font-val">Roboto (tech(incremental))</div>
+              <div class="metric-sub" id="target-font-sub">Via Google Fonts Sandbox endpoint</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-title">Browser IFT Support</div>
+              <div class="metric-value" id="browser-support-val">Checking...</div>
+              <div class="metric-sub"><code>CSS.supports("font-tech(incremental)")</code></div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-title">Currently Rendered As</div>
+              <div class="metric-value" id="rendered-as-val">— (Setup Page)</div>
+              <div class="metric-sub">Measured via canvas font-width ratio</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-title">IFT Bytes Transferred</div>
+              <div class="metric-value" id="ift-transfer-val">0 KB</div>
+              <div class="metric-sub" id="ift-transfer-sub">No font resources yet</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-title">Unicode Range Bytes Transferred</div>
+              <div class="metric-value" id="ur-transfer-val">0 KB</div>
+              <div class="metric-sub" id="ur-transfer-sub">No subsets fetched yet</div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
