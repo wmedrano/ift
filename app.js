@@ -308,6 +308,7 @@ const GOOGLE_FONTS_QUERY = "family=Roboto:wdth,wght@75..100,100..900";
 function updateStylesheetUrl() {
   const query = GOOGLE_FONTS_QUERY;
   const link = document.getElementById("google-fonts-ift");
+  const iftStyle = document.getElementById("google-fonts-ift-hardcoded");
   const pillCode = document.getElementById("endpoint-pill-code");
   const targetVal = document.getElementById("target-font-val");
   const targetSub = document.getElementById("target-font-sub");
@@ -316,18 +317,17 @@ function updateStylesheetUrl() {
     if (pillCode) pillCode.textContent = "None (Fallback Only)";
     if (targetVal) targetVal.textContent = "Comic Sans (Fallback Only)";
     if (targetSub) targetSub.textContent = "Comic Sans MS (system cursive font)";
+    if (iftStyle) iftStyle.media = "not all";
+    if (link) link.media = "not all";
     return;
   }
 
   const isUnicodeRange = currentFontMode === "unicode-range";
-  const nextHref = isUnicodeRange
-    ? `https://fonts.googleapis.com/css2?${query}`
-    : `https://fonts.sandbox.google.com/css2?${query}&is_ift=true`;
 
   if (pillCode) {
     pillCode.textContent = isUnicodeRange
       ? `fonts.googleapis.com/css2?${query}`
-      : `fonts.sandbox.google.com/...&is_ift=true`;
+      : "Hardcoded @font-face (fonts.gstatic.com)";
   }
   if (targetVal) {
     targetVal.textContent = isUnicodeRange
@@ -337,15 +337,44 @@ function updateStylesheetUrl() {
   if (targetSub) {
     targetSub.textContent = isUnicodeRange
       ? "Via Google Fonts Production endpoint"
-      : "Via Google Fonts Sandbox endpoint";
+      : "Via hardcoded @font-face (fonts.gstatic.com)";
   }
 
   // Defer loading the Google Fonts stylesheet while on the initial Setup page
   // so font transfer counters stay at 0 KB until the user enters a sample.
   if (currentIndex === SETUP_INDEX) return;
 
-  if (link && link.getAttribute("href") !== nextHref) {
-    link.href = nextHref;
+  let changed = false;
+  if (isUnicodeRange) {
+    const nextHref = `https://fonts.googleapis.com/css2?${query}`;
+    if (iftStyle && iftStyle.media !== "not all") {
+      iftStyle.media = "not all";
+      changed = true;
+    }
+    if (link) {
+      if (link.media !== "all") {
+        link.media = "all";
+        changed = true;
+      }
+      if (link.getAttribute("href") !== nextHref) {
+        link.href = nextHref;
+        changed = true;
+      }
+    }
+  } else {
+    // TODO: Migrate back to `https://fonts.sandbox.google.com/css2?${query}&is_ift=true`
+    // via `link.href` once fonts.sandbox.google.com is available on all devices.
+    if (link && link.media !== "not all") {
+      link.media = "not all";
+      changed = true;
+    }
+    if (iftStyle && iftStyle.media !== "all") {
+      iftStyle.media = "all";
+      changed = true;
+    }
+  }
+
+  if (changed) {
     setTimeout(() => {
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(checkActiveFont);
