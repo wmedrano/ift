@@ -506,7 +506,7 @@ function renderDemoDirectory() {
       const cardTop = document.createElement("div");
       cardTop.className = "demo-font-card-top";
 
-      const displayTitle = font.demoTitle || font.name;
+      const displayTitle = font.cardTitle || font.demoTitle || font.name;
 
       const title = document.createElement("h5");
       title.className = "demo-font-name";
@@ -574,7 +574,7 @@ function renderSidebarDemos() {
     link.className = "sample-btn sidebar-demo-link";
     link.href = `demo.html?font=${encodeURIComponent(font.id)}`;
     link.innerHTML =
-      `<span>${font.demoTitle || font.name}</span>` +
+      `<span>${font.cardTitle || font.demoTitle || font.name}</span>` +
       `<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">` +
       `<path d="M10.75 4.75L16 10l-5.25 5.25-1.06-1.06 3.44-3.44H4v-1.5h9.13L9.69 5.81l1.06-1.06z"/>` +
       `</svg>`;

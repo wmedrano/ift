@@ -126,6 +126,39 @@
           </div>
         </div>
 
+        <!-- Live Font Transfer Comparison -->
+        <section class="transfer-card" aria-label="Font Bytes Transferred">
+          <div class="transfer-card-header">
+            <div class="transfer-card-heading">
+              <h2>Bytes Transferred</h2>
+              <span class="transfer-card-scope">Cumulative font data this session</span>
+            </div>
+            <span id="transfer-delta-pill" class="transfer-delta-pill" hidden></span>
+          </div>
+          <div class="transfer-grid">
+            <div id="transfer-ift-panel" class="transfer-panel is-ift is-active">
+              <div class="transfer-panel-top">
+                <span class="transfer-panel-label">IFT</span>
+                <span class="transfer-panel-value" id="ift-transfer-val">0 KB</span>
+              </div>
+              <div class="transfer-bar-track" aria-hidden="true">
+                <div class="transfer-bar-fill" id="ift-transfer-bar" style="width: 0%"></div>
+              </div>
+              <div class="transfer-panel-sub" id="ift-transfer-sub">No font resources yet</div>
+            </div>
+            <div id="transfer-ur-panel" class="transfer-panel is-ur">
+              <div class="transfer-panel-top">
+                <span class="transfer-panel-label">Unicode Range Subset</span>
+                <span class="transfer-panel-value" id="ur-transfer-val">0 KB</span>
+              </div>
+              <div class="transfer-bar-track" aria-hidden="true">
+                <div class="transfer-bar-fill" id="ur-transfer-bar" style="width: 0%"></div>
+              </div>
+              <div class="transfer-panel-sub" id="ur-transfer-sub">Switch mode to measure</div>
+            </div>
+          </div>
+        </section>
+
         <div id="sample-view" class="sample-view">
           <!-- Live Demo Specimen Stage (Google Fonts Type Tester style) -->
           <section class="specimen-stage" aria-label="Demo Specimen Stage">
@@ -193,9 +226,9 @@
           </div>
         </div>
 
-        <!-- Technical Details & Transfer Metrics -->
+        <!-- Technical Diagnostics -->
         <aside class="metrics-card">
-          <h3>Diagnostic &amp; Network Info</h3>
+          <h3>Diagnostics</h3>
           <div class="metrics-grid">
             <div class="metric-box">
               <div class="metric-title">Target Web Font</div>
@@ -211,16 +244,6 @@
               <div class="metric-title">Currently Rendered As</div>
               <div class="metric-value" id="rendered-as-val">Detecting...</div>
               <div class="metric-sub">Measured via DOM font probe</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-title">IFT Bytes Transferred</div>
-              <div class="metric-value" id="ift-transfer-val">0 KB</div>
-              <div class="metric-sub" id="ift-transfer-sub">No font resources yet</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-title">Unicode Range Bytes Transferred</div>
-              <div class="metric-value" id="ur-transfer-val">0 KB</div>
-              <div class="metric-sub" id="ur-transfer-sub">No subsets fetched yet</div>
             </div>
           </div>
         </aside>

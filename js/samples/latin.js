@@ -25,7 +25,7 @@ export const LATIN_SAMPLES = {
       name: "Basic Latin",
       explanation: `
         <p><strong>Initial Font Baseline:</strong> In this first sample, only Basic Latin characters and the ${weightSummary} of ${font.name} are needed. Instead of downloading the full font up front, IFT starts with a compact base font containing starter glyphs and a patch map.</p>
-        <p>Watch the <strong>IFT Bytes Transferred</strong> metric below as you step through the remaining samples: the browser fetches only the incremental patches needed for new scripts, OpenType features, and variable axes, extending the font in place.</p>
+        <p>Watch the <strong>Bytes Transferred</strong> card above as you step through the remaining samples: the browser fetches only the incremental patches needed for new scripts, OpenType features, and variable axes, extending the font in place.</p>
       `,
       titleHtml: `<span style="font-weight: ${headlineWeight};">In this first sample only basic latin support is loaded.</span>`,
       titleTag: `weight: ${headlineWeight}`,

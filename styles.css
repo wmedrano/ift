@@ -1788,6 +1788,166 @@ code {
   flex-shrink: 0;
 }
 
+/* Live Font Bytes Transferred Card */
+.transfer-card {
+  background-color: var(--gf-bg);
+  border: 1px solid var(--gf-outline);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.transfer-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.transfer-card-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.transfer-card-heading h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--gf-ink);
+}
+
+.transfer-card-scope {
+  font-size: 0.78125rem;
+  color: var(--gf-ink-secondary);
+}
+
+.transfer-delta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--gf-green-bg);
+  border: 1px solid var(--gf-green-border);
+  color: var(--gf-green);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.transfer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.transfer-panel {
+  background-color: var(--gf-surface-low);
+  border: 1px solid var(--gf-outline-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  transition: background-color 150ms var(--ease-standard), border-color 150ms var(--ease-standard);
+}
+
+.transfer-panel.is-ift.is-active {
+  background-color: var(--gf-blue-container);
+  border-color: var(--gf-blue-border);
+}
+
+.transfer-panel.is-ur.is-active {
+  background-color: var(--gf-surface-container);
+  border-color: var(--gf-outline-hover);
+}
+
+.transfer-panel-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.transfer-panel-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gf-ink-body);
+}
+
+.transfer-panel.is-active .transfer-panel-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--gf-ink-secondary);
+  flex-shrink: 0;
+}
+
+.transfer-panel.is-ift.is-active .transfer-panel-label {
+  color: var(--gf-blue-on-container);
+}
+
+.transfer-panel.is-ift.is-active .transfer-panel-label::before {
+  background-color: var(--gf-blue);
+}
+
+.transfer-panel-value {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  color: var(--gf-ink);
+  white-space: nowrap;
+}
+
+.transfer-panel.is-ift .transfer-panel-value {
+  color: var(--gf-blue);
+}
+
+.transfer-bar-track {
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--gf-outline-subtle);
+  overflow: hidden;
+}
+
+.transfer-panel.is-ift.is-active .transfer-bar-track {
+  background-color: rgba(26, 115, 232, 0.16);
+}
+
+.transfer-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 250ms var(--ease-standard);
+}
+
+.transfer-panel.is-ift .transfer-bar-fill {
+  background-color: var(--gf-blue);
+}
+
+.transfer-panel.is-ur .transfer-bar-fill {
+  background-color: var(--gf-ink-muted);
+}
+
+.transfer-panel-sub {
+  font-size: 0.78125rem;
+  color: var(--gf-ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
 .sample-view {
   display: flex;
   flex-direction: column;
@@ -2166,6 +2326,14 @@ code {
     flex-direction: column;
     gap: 10px;
     padding: 16px 20px;
+  }
+
+  .transfer-card {
+    padding: 14px 16px 16px;
+  }
+
+  .transfer-grid {
+    grid-template-columns: 1fr;
   }
 
   .stage-header {

@@ -30,8 +30,11 @@ function isIftPatchUrl(url) {
 function updateTransferMetrics() {
   const iftValEl = document.getElementById("ift-transfer-val");
   const iftSubEl = document.getElementById("ift-transfer-sub");
+  const iftBarEl = document.getElementById("ift-transfer-bar");
   const urValEl = document.getElementById("ur-transfer-val");
   const urSubEl = document.getElementById("ur-transfer-sub");
+  const urBarEl = document.getElementById("ur-transfer-bar");
+  const deltaPillEl = document.getElementById("transfer-delta-pill");
 
   let iftBytes = 0;
   let iftBaseCount = 0;
@@ -53,7 +56,8 @@ function updateTransferMetrics() {
   if (iftValEl) iftValEl.textContent = formatKb(iftBytes);
   if (iftSubEl) {
     if (iftResources.size === 0) {
-      iftSubEl.textContent = "No font resources yet";
+      iftSubEl.textContent =
+        currentFontMode === "unicode-range" ? "Switch to IFT to measure" : "No font resources yet";
     } else {
       const parts = [];
       if (iftBaseCount > 0) parts.push(`${iftBaseCount} base`);
@@ -67,8 +71,43 @@ function updateTransferMetrics() {
   if (urValEl) urValEl.textContent = formatKb(urBytes);
   if (urSubEl) {
     const count = unicodeRangeResources.size;
-    urSubEl.textContent =
-      count === 0 ? "No subsets fetched yet" : `${count} ${count === 1 ? "subset" : "subsets"}`;
+    if (count === 0) {
+      urSubEl.textContent =
+        currentFontMode === "ift" ? "Switch mode to measure" : "No subsets fetched yet";
+    } else {
+      urSubEl.textContent = `${count} ${count === 1 ? "subset" : "subsets"}`;
+    }
+  }
+
+  const expectedTransfer = activeFont?.expectedTransfer;
+  const expectedMaxBytes = expectedTransfer
+    ? Math.max(expectedTransfer.ift?.kb || 0, expectedTransfer.unicodeRange?.kb || 0) * 1000
+    : 0;
+  const scaleMax =
+    iftBytes > 0 && urBytes > 0
+      ? Math.max(iftBytes, urBytes)
+      : Math.max(iftBytes, urBytes, expectedMaxBytes);
+
+  const toBarPercent = (bytes) => {
+    if (bytes <= 0 || scaleMax <= 0) return 0;
+    return Math.min(100, Math.max(2, (bytes / scaleMax) * 100));
+  };
+
+  if (iftBarEl) iftBarEl.style.width = `${toBarPercent(iftBytes).toFixed(1)}%`;
+  if (urBarEl) urBarEl.style.width = `${toBarPercent(urBytes).toFixed(1)}%`;
+
+  if (deltaPillEl) {
+    if (iftBytes > 0 && urBytes > 0 && iftBytes < urBytes) {
+      const savedBytes = urBytes - iftBytes;
+      const pct = Math.round((savedBytes / urBytes) * 100);
+      deltaPillEl.textContent =
+        pct > 0
+          ? `${pct}% less with IFT (${formatKb(savedBytes)} saved)`
+          : `${formatKb(savedBytes)} less with IFT`;
+      deltaPillEl.hidden = false;
+    } else {
+      deltaPillEl.hidden = true;
+    }
   }
 }
 
@@ -443,6 +482,12 @@ function setFontMode(
   document.querySelectorAll(".toggle-option").forEach((opt) => {
     opt.classList.toggle("active", opt.dataset.mode === normalizedMode);
   });
+
+  const iftPanel = document.getElementById("transfer-ift-panel");
+  const urPanel = document.getElementById("transfer-ur-panel");
+  if (iftPanel) iftPanel.classList.toggle("is-active", normalizedMode === "ift");
+  if (urPanel) urPanel.classList.toggle("is-active", normalizedMode === "unicode-range");
+  updateTransferMetrics();
 
   if (updateStylesheet) updateStylesheetUrl();
   if (updateUrl) syncUrlState();

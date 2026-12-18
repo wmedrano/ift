@@ -26,6 +26,7 @@ export const FONTS = [
   {
     id: "roboto",
     name: "Roboto",
+    cardTitle: "LGC Demo",
     demoTitle: "LGC IFT Demo",
     category: "Latin, Greek & Cyrillic (LGC)",
     shortDescription:
