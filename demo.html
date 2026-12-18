@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Font Demo — IFT</title>
+    <meta
+      name="description"
+      content="Interactive demonstration of W3C Incremental Font Transfer (IFT) comparing incremental patching with unicode-range subsetting."
+    />
+
+    <!-- Dynamic stylesheets toggled by js/demo.js based on active font and mode -->
+    <link id="google-fonts-unicode-range" rel="stylesheet" crossorigin="anonymous" media="not all" />
+    <link id="google-fonts-ift-link" rel="stylesheet" crossorigin="anonymous" media="not all" />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/demo.js"></script>
+  </head>
+  <body class="page-demo">
+    <!-- Top App Bar -->
+    <div class="gf-topbar">
+      <div class="gf-topbar-inner">
+        <a class="gf-brand" href="index.html" aria-label="Back to Incremental Font Transfer Home">
+          <svg
+            class="gf-brand-mark"
+            viewBox="0 0 28 28"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="10" height="10" rx="2.5" fill="#1a73e8" />
+            <rect x="15" y="3" width="10" height="10" rx="2.5" fill="#1a73e8" fill-opacity="0.45" />
+            <rect x="3" y="15" width="10" height="10" rx="2.5" fill="#1a73e8" fill-opacity="0.7" />
+            <rect
+              x="15.75"
+              y="15.75"
+              width="8.5"
+              height="8.5"
+              rx="2"
+              stroke="#1a73e8"
+              stroke-width="1.5"
+              stroke-dasharray="2.5 2"
+            />
+          </svg>
+          <span class="gf-brand-wordmark">
+            <strong>Incremental Font Transfer</strong>
+          </span>
+        </a>
+
+        <div class="header-meta">
+          <nav id="font-switcher" class="font-switcher" aria-label="Switch Font Demo" hidden></nav>
+          <div class="endpoint-pill" title="Active Google Fonts CSS endpoint">
+            <span>Endpoint:</span>
+            <code id="endpoint-pill-code">Loading...</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specimen Title Header -->
+    <header class="demo-hero-bar">
+      <div class="demo-hero-bar-inner">
+        <div>
+          <h1 id="demo-header-title">Font Demo — IFT</h1>
+          <p id="demo-header-subtitle"></p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Fallback error view if ?font=<unknown> is requested -->
+    <main id="unknown-font-view" class="setup-layout" hidden>
+      <section class="setup-card" aria-label="Unknown Font">
+        <span class="setup-eyebrow">Demo Not Found</span>
+        <h2 class="setup-title">Unknown Font Demo</h2>
+        <div class="setup-body">
+          <p id="unknown-font-message" class="setup-intro"></p>
+          <div id="unknown-font-links" class="demo-font-actions"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="demo-layout" class="layout">
+      <!-- Left Sidebar: Material 3 Navigation Drawer -->
+      <nav class="sidebar" aria-label="Demo Samples">
+        <h2 id="sidebar-heading">Test Samples</h2>
+        <ul id="sample-list" class="sample-list">
+          <!-- Populated dynamically by js/demo.js -->
+        </ul>
+      </nav>
+
+      <!-- Main Content Area -->
+      <main class="content-pane">
+        <!-- Toolbar: Navigation & Font Switcher -->
+        <div class="toolbar">
+          <div class="stepper">
+            <button type="button" class="ctrl-btn" id="prev-btn" disabled>
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12.75 15.25L7.5 10l5.25-5.25 1.06 1.06L9.62 10l4.19 4.19-1.06 1.06z"
+                />
+              </svg>
+              <span>Previous</span>
+            </button>
+            <button type="button" class="ctrl-btn primary" id="next-btn">
+              <span>Next Sample</span>
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M7.25 4.75L12.5 10l-5.25 5.25-1.06-1.06L10.38 10 6.19 5.81l1.06-1.06z"
+                />
+              </svg>
+            </button>
+            <span id="sample-counter" class="sample-counter">1 of 1</span>
+          </div>
+
+          <!-- Material 3 Segmented Button: Font Mode Switcher -->
+          <div
+            class="font-toggle-group"
+            role="group"
+            aria-label="Font rendering mode"
+            title="Switch font rendering mode between IFT and Unicode Range Subset"
+          >
+            <button type="button" class="toggle-option active" data-mode="ift">IFT</button>
+            <button type="button" class="toggle-option" data-mode="unicode-range">
+              Unicode Range Subset
+            </button>
+          </div>
+        </div>
+
+        <div id="sample-view" class="sample-view">
+          <!-- Live Demo Specimen Stage (Google Fonts Type Tester style) -->
+          <section class="specimen-stage" aria-label="Demo Specimen Stage">
+            <div class="stage-header">
+              <div class="stage-title-wrap">
+                <span class="stage-badge">Live Specimen</span>
+                <span class="stage-heading" id="specimen-heading-title">Sample 1</span>
+              </div>
+              <div id="font-status-indicator" class="active-font-indicator indicator-fallback">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="font-status-text">Detecting active font...</span>
+              </div>
+            </div>
+
+            <div class="stage-body">
+              <!-- Specimen Title Area -->
+              <div class="specimen-section">
+                <div class="specimen-label-row">
+                  <span class="specimen-label">Specimen Headline</span>
+                  <div class="specimen-tag-group">
+                    <span id="title-font-detected" class="specimen-tag specimen-tag-detected">
+                      Font: detecting...
+                    </span>
+                    <span class="specimen-tag" id="title-tag"></span>
+                  </div>
+                </div>
+                <h2 id="demo-title" class="specimen-title specimen-text font-mode-ift">
+                  <!-- Title inserted here -->
+                </h2>
+              </div>
+
+              <!-- Specimen Paragraph Area -->
+              <div class="specimen-section">
+                <div class="specimen-label-row">
+                  <span class="specimen-label">Specimen Body Text</span>
+                  <div class="specimen-tag-group">
+                    <span id="para-font-detected" class="specimen-tag specimen-tag-detected">
+                      Font: detecting...
+                    </span>
+                    <span class="specimen-tag" id="paragraph-tag"></span>
+                  </div>
+                </div>
+                <div id="demo-paragraph" class="specimen-paragraph specimen-text font-mode-ift">
+                  <!-- Paragraph text inserted here -->
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Explanatory Context Box (Rendered in Standard UI font) -->
+          <div class="info-card">
+            <div class="info-header">
+              <svg class="info-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm-.75-9.25h1.5v5.5h-1.5v-5.5zm0-3h1.5v1.5h-1.5v-1.5z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <span id="info-header-title">About Sample 1</span>
+            </div>
+            <div class="info-body" id="info-explanation">
+              <!-- Dynamically populated explanation -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Details & Transfer Metrics -->
+        <aside class="metrics-card">
+          <h3>Diagnostic &amp; Network Info</h3>
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-title">Target Web Font</div>
+              <div class="metric-value" id="target-font-val">—</div>
+              <div class="metric-sub" id="target-font-sub">Loading font configuration...</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-title">Browser IFT Support</div>
+              <div class="metric-value" id="browser-support-val">Checking...</div>
+              <div class="metric-sub"><code>CSS.supports("font-tech(incremental)")</code></div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-title">Currently Rendered As</div>
+              <div class="metric-value" id="rendered-as-val">Detecting...</div>
+              <div class="metric-sub">Measured via DOM font probe</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-title">IFT Bytes Transferred</div>
+              <div class="metric-value" id="ift-transfer-val">0 KB</div>
+              <div class="metric-sub" id="ift-transfer-sub">No font resources yet</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-title">Unicode Range Bytes Transferred</div>
+              <div class="metric-value" id="ur-transfer-val">0 KB</div>
+              <div class="metric-sub" id="ur-transfer-sub">No subsets fetched yet</div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>

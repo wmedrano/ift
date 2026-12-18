@@ -3,339 +3,495 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Incremental Font Transfer (IFT) — Roboto Demo</title>
+    <title>Incremental Font Transfer (IFT)</title>
     <meta
       name="description"
-      content="Demonstration of W3C Incremental Font Transfer (IFT) using Roboto from Google Fonts with a distinct fallback font."
+      content="Enable Incremental Font Transfer in Chrome and experience the interactive guide."
     />
-
-    <!-- Google Fonts stylesheet (used for Unicode Range mode; initialized synchronously when deep-linking directly to a sample) -->
-    <link id="google-fonts-ift" rel="stylesheet" crossorigin="anonymous" />
-    <!--
-      TODO: Migrate back to the Google Fonts Sandbox CSS endpoint
-      (https://fonts.sandbox.google.com/css2?family=Roboto:wdth,wght@75..100,100..900&is_ift=true)
-      once fonts.sandbox.google.com is available on all devices.
-      Kept disabled via media="not all" until IFT mode is active on a sample.
-    -->
-    <style id="google-fonts-ift-hardcoded" media="not all">
-      @font-face {
-        font-family: 'Roboto';
-        font-style: normal;
-        font-weight: 100 900;
-        font-stretch: 75% 100%;
-        src: url(https://fonts.gstatic.com/s/sandbox/roboto/v62/KFOmCnqEu92Fr1Me4GZLCzYlK7Hz.woff2) format('woff2') tech(incremental);
-        unicode-range: U+0000, U+0002, U+000D, U+0020-007E, U+00A0-017F, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01F0, U+01FA-01FF, U+0218-021B, U+0237, U+0259, U+02BC, U+02C6-02C7, U+02C9, U+02D8-02DD, U+02F3, U+0300-0301, U+0303, U+0309, U+030F, U+0323, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03CE, U+03D1-03D2, U+03D6, U+0400-0486, U+0488-0513, U+1E00-1E01, U+1E3E-1E3F, U+1E80-1E85, U+1E9E, U+1EA0-1EF9, U+1F4D, U+2000-200B, U+2010-2011, U+2013-2015, U+2017-201E, U+2020-2022, U+2025-2027, U+2030, U+2032-2033, U+2039-203A, U+203C, U+2044, U+2070, U+2074-208E, U+20A3-20A4, U+20A6-20AC, U+20B1, U+20B9-20BA, U+20BC-20BD, U+20C1, U+2105, U+2113, U+2116, U+2122, U+2126, U+212E, U+215B-215E, U+2202, U+2206, U+220F, U+2211-2212, U+221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+25A0, U+25CA-25CB, U+25CF, U+EE01-EE02, U+F6C3, U+FB01-FB04, U+FEFF, U+FFFC-FFFD;
-      }
-    </style>
-    <script>
-      (function () {
-        const params = new URLSearchParams(window.location.search);
-        const rawSample = (params.get("sample") || "").trim();
-        // Keep max sample count in sync with ROBOTO_SAMPLES.length in app.js
-        const sampleNum = /^\d+$/.test(rawSample) ? parseInt(rawSample, 10) : 0;
-        if (sampleNum < 1 || sampleNum > 6) return;
-
-        const mode = (params.get("mode") || "ift").trim().toLowerCase();
-        const link = document.getElementById("google-fonts-ift");
-        const iftStyle = document.getElementById("google-fonts-ift-hardcoded");
-        const query = "family=Roboto:wdth,wght@75..100,100..900";
-        if (mode === "unicode-range") {
-          link.media = "all";
-          link.href = "https://fonts.googleapis.com/css2?" + query;
-        } else if (mode !== "fallback") {
-          // TODO: Migrate back to `link.href = "https://fonts.sandbox.google.com/css2?" + query + "&is_ift=true";`
-          if (iftStyle) iftStyle.media = "all";
-        }
-      })();
-    </script>
-
     <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/setup.js"></script>
   </head>
-  <body>
-    <!-- Top Header -->
-    <header>
-      <div class="header-inner">
-        <div class="header-title">
-          <h1><span>🔤</span> Incremental Font Transfer (IFT) — Roboto Demo</h1>
-          <p>Specimen text from the original W3C IFT demo, testing Google Fonts IFT serving</p>
-        </div>
-        <div class="endpoint-pill" title="Active Google Fonts CSS endpoint">
-          <span>Endpoint:</span>
-          <code id="endpoint-pill-code">Hardcoded @font-face (fonts.gstatic.com)</code>
+  <body class="page-home">
+    <div class="gf-topbar">
+      <div class="gf-topbar-inner">
+        <a class="gf-brand" href="index.html" aria-label="Incremental Font Transfer Home">
+          <svg
+            class="gf-brand-mark"
+            viewBox="0 0 28 28"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="10" height="10" rx="2.5" fill="#1a73e8" />
+            <rect x="15" y="3" width="10" height="10" rx="2.5" fill="#1a73e8" fill-opacity="0.45" />
+            <rect x="3" y="15" width="10" height="10" rx="2.5" fill="#1a73e8" fill-opacity="0.7" />
+            <rect
+              x="15.75"
+              y="15.75"
+              width="8.5"
+              height="8.5"
+              rx="2"
+              stroke="#1a73e8"
+              stroke-width="1.5"
+              stroke-dasharray="2.5 2"
+            />
+          </svg>
+          <span class="gf-brand-wordmark">
+            <strong>Incremental Font Transfer</strong>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <header class="demo-hero-bar">
+      <div class="demo-hero-bar-inner">
+        <div>
+          <h1>Incremental Font Transfer (IFT)</h1>
+          <p>Enable Incremental Font Transfer in Chrome and experience the interactive guide.</p>
         </div>
       </div>
     </header>
 
     <div class="layout">
-      <!-- Left Sidebar: Samples List -->
-      <nav class="sidebar" aria-label="Demo Samples">
-        <h2>Roboto Test Samples</h2>
-        <ul class="sample-list">
-          <li class="sidebar-setup-item">
-            <button type="button" class="sample-btn active" data-index="-1">
-              <span class="sample-num">Getting Started</span>
-              <span>How to Enable IFT</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="sample-btn" data-index="0">
-              <span class="sample-num">Sample 1</span>
-              <span>Basic Latin</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="sample-btn" data-index="1">
-              <span class="sample-num">Sample 2</span>
-              <span>Vietnamese Diacritics</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="sample-btn" data-index="2">
-              <span class="sample-num">Sample 3</span>
-              <span>Cyrillic + Greek</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="sample-btn" data-index="3">
-              <span class="sample-num">Sample 4</span>
-              <span>Cyrillic Kerning</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="sample-btn" data-index="4">
-              <span class="sample-num">Sample 5</span>
-              <span>Small Caps (c2sc, smcp)</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="sample-btn" data-index="5">
-              <span class="sample-num">Sample 6</span>
-              <span>Variable Design Space</span>
-            </button>
-          </li>
-        </ul>
-      </nav>
-
-      <!-- Main Content Area -->
-      <main class="content-pane">
-        <!-- Toolbar: Navigation & Font Switcher -->
-        <div class="toolbar">
-          <div class="stepper">
-            <button type="button" class="ctrl-btn" id="prev-btn" disabled>◄ Previous</button>
-            <button type="button" class="ctrl-btn primary" id="next-btn">Start Demo ►</button>
-            <span id="sample-counter" style="font-size: 0.85rem; color: var(--text-secondary); margin-left: 0.5rem;">
-              Setup
-            </span>
-          </div>
-
-          <!-- Font mode toggle to inspect rendering differences -->
-          <div class="font-toggle-group" title="Switch font rendering mode between IFT, Unicode Range Subset, and Fallback Only">
-            <button type="button" class="toggle-option active" data-mode="ift">
-              IFT
-            </button>
-            <button type="button" class="toggle-option" data-mode="unicode-range">
-              Unicode Range Subset
-            </button>
-            <button type="button" class="toggle-option" data-mode="fallback">
-              Fallback Only
-            </button>
-          </div>
+      <!-- Left Navigation Drawer -->
+      <nav class="sidebar" aria-label="Guide Navigation">
+        <div class="sidebar-group">
+          <h2>On This Page</h2>
+          <ul id="home-section-nav" class="sample-list">
+            <li>
+              <a class="sample-btn active" href="#overview-section" data-section="overview-section">
+                Overview
+              </a>
+            </li>
+            <li>
+              <a
+                class="sample-btn"
+                href="#how-it-works-section"
+                data-section="how-it-works-section"
+              >
+                Serving &amp; Loading IFT
+              </a>
+            </li>
+            <li>
+              <a class="sample-btn" href="#demo-section" data-section="demo-section">Demo</a>
+            </li>
+            <li>
+              <a class="sample-btn" href="#setup-view" data-section="setup-view">
+                How to Enable IFT
+              </a>
+            </li>
+          </ul>
         </div>
 
-        <!-- Initial Setup / Enable Instructions View -->
-        <section id="setup-view" class="setup-card" aria-label="How to Enable IFT">
-          <div class="setup-header">
-            <div>
-              <span class="setup-eyebrow">Getting Started · Chromium Setup</span>
-              <h2 class="setup-title">How to Enable Incremental Font Transfer (IFT)</h2>
-            </div>
-          </div>
+        <div class="sidebar-group sidebar-group-divider">
+          <h2>Font Demos</h2>
+          <ul id="sidebar-demo-list" class="sample-list">
+            <!-- Populated dynamically from js/fonts.js -->
+          </ul>
+        </div>
+      </nav>
 
-          <div id="setup-status-banner" class="setup-status setup-status-pending" role="status">
-            <span class="setup-status-dot" aria-hidden="true">●</span>
-            <div>
-              <div id="setup-status-title" class="setup-status-title">Checking browser IFT support...</div>
-              <div id="setup-status-detail" class="setup-status-detail"></div>
-            </div>
-          </div>
-
-          <div class="setup-body">
-            <p class="setup-intro">
-              IFT is available behind an experimental flag in Chromium. Check
-              <span class="copy-code-wrap">
-                <code>chrome://version/</code>
-                <button type="button" class="copy-chip" data-copy="chrome://version/" aria-label="Copy chrome://version/">Copy</button>
-              </span>
-              — if it reports version <strong>159</strong> or newer, enable it with the steps below:
+      <main class="home-sections">
+        <!-- Overview & Goals -->
+        <section id="overview-section" class="gf-section" aria-labelledby="overview-heading">
+          <h2 id="overview-heading" class="gf-section-heading">Overview</h2>
+          <div class="intro-card">
+            <p class="intro-lead">
+              Incremental Font Transfer (IFT) is an upcoming web font technology that is more
+              network efficient, higher quality, and easier to use than the current
+              state-of-the-art web font approach, <code>unicode-range</code> subsetting. IFT is
+              currently in development in Chromium, but you can try out early support today!
             </p>
-
-            <h3 class="setup-subheading">Enable in Chromium</h3>
-            <ol class="setup-steps">
-              <li>
-                <div class="step-content">
-                  Open
-                  <span class="copy-code-wrap">
-                    <code>chrome://flags/#enable-experimental-web-platform-features</code>
-                    <button type="button" class="copy-chip" data-copy="chrome://flags/#enable-experimental-web-platform-features" aria-label="Copy chrome://flags/#enable-experimental-web-platform-features">Copy</button>
-                  </span>
-                  in a new tab.
-                </div>
-              </li>
-              <li>
-                <div class="step-content">
-                  Change <strong>Experimental Web Platform features</strong> to <strong>Enabled</strong>.
-                </div>
-              </li>
-              <li>
-                <div class="step-content">Click <strong>Relaunch</strong> to restart Chromium.</div>
-              </li>
-              <li>
-                <div class="step-content">Return to this page — the status banner above will turn green. Tada!</div>
-              </li>
-            </ol>
-
-            <p class="setup-note">
-              <strong>When you&rsquo;re done:</strong> Remember to set
-              <strong>Experimental Web Platform features</strong> back to <strong>Default</strong>
-              at
-              <span class="copy-code-wrap">
-                <code>chrome://flags/#enable-experimental-web-platform-features</code>
-                <button type="button" class="copy-chip" data-copy="chrome://flags/#enable-experimental-web-platform-features" aria-label="Copy flag URL to disable">Copy</button>
-              </span>
-              and relaunch, since this flag turns on all experimental Chromium web platform features across every site.
-            </p>
-
-            <div class="setup-limitations">
-              <h3 class="setup-subheading setup-limitations-heading">Still Missing (Known Limitations)</h3>
-              <ul class="setup-limitations-list">
-                <li>
-                  <strong>Font layout features:</strong> Not in the build yet — specifically,
-                  <strong>Small Caps (Sample 5)</strong> will not work as intended.
-                </li>
-                <li>
-                  <strong>Unexpected flashes of text:</strong> Due to lack of caching. Initial
-                  flashes while patches load are expected, but Chromium&rsquo;s background work may
-                  also unload and reload the font.
-                </li>
-                <li>
-                  <strong>Shaping &amp; network optimizations:</strong> Pending optimizations to
-                  text shaping and network fetching are not in this build yet.
-                </li>
-                <li>
-                  <strong>Dedicated flag:</strong> A dedicated <strong>Incremental Font Transfer</strong>
-                  flag (instead of <em>Experimental Web Platform features</em>) is still pending a
-                  Chromium release.
-                </li>
-              </ul>
+            <div class="intro-goals">
+              <div class="intro-goal">
+                <h3>More network efficient</h3>
+                <p>
+                  Fetches only the glyphs, axes, and features a page actually uses via incremental
+                  patches instead of large static subsets.
+                </p>
+              </div>
+              <div class="intro-goal">
+                <h3>Higher quality</h3>
+                <p>
+                  Patches the font binary in place, preserving full OpenType shaping, kerning, and
+                  layout features across scripts.
+                </p>
+              </div>
+              <div class="intro-goal">
+                <h3>Easier to use</h3>
+                <p>
+                  Delivered through a single font declaration without manually managing fragmented
+                  <code>unicode-range</code> slices.
+                </p>
+              </div>
             </div>
-
-            <p class="setup-note">
-              <strong>Tip:</strong> Even without the flag enabled, you can compare <strong>Unicode Range Subset</strong> and <strong>Fallback Only</strong> modes. When IFT isn&rsquo;t supported in IFT mode (or in Fallback Only mode), the specimen intentionally renders in <em>Comic Sans</em> so it is unmistakable whether Roboto loaded.
-            </p>
-
-            <div class="setup-actions">
-              <button type="button" class="ctrl-btn primary setup-cta" id="start-demo-btn">
-                Start Demo: Sample 1 (Basic Latin) ►
-              </button>
+            <div class="intro-links">
+              <a
+                class="intro-link"
+                href="https://github.com/w3c/IFT/blob/main/IFT-Explainer.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Read the W3C IFT Explainer</span>
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M11 4h5v5h-1.5V6.56l-6.22 6.22-1.06-1.06L13.44 5.5H11V4zM5.5 6.5H9V8H6v6h6v-3h1.5v3.5A1.5 1.5 0 0112 16H6a1.5 1.5 0 01-1.5-1.5v-6A1.5 1.5 0 016 7h-.5v-.5z"
+                  />
+                </svg>
+              </a>
+              <a
+                class="intro-link intro-link-secondary"
+                href="https://www.w3.org/TR/IFT/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>W3C Specification</span>
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M11 4h5v5h-1.5V6.56l-6.22 6.22-1.06-1.06L13.44 5.5H11V4zM5.5 6.5H9V8H6v6h6v-3h1.5v3.5A1.5 1.5 0 0112 16H6a1.5 1.5 0 01-1.5-1.5v-6A1.5 1.5 0 016 7h-.5v-.5z"
+                  />
+                </svg>
+              </a>
             </div>
           </div>
         </section>
 
-        <div id="sample-view" class="sample-view" hidden>
-          <!-- Explanatory Context Box (Rendered in Standard UI font) -->
-          <div class="info-card">
-            <div class="info-header">
-              <span>ℹ️</span>
-              <span id="info-header-title">About Sample 1: Basic Latin</span>
-            </div>
-            <div class="info-body" id="info-explanation">
-              <!-- Dynamically populated explanation -->
-            </div>
-          </div>
-
-          <!-- ==========================================================
-               THE LIVE DEMO SPECIMEN STAGE
-               This container is explicitly framed so it is crystal clear
-               that the text inside is the live demo specimen under test.
-               ========================================================== -->
-          <section class="specimen-stage" aria-label="Demo Specimen Stage">
-            <div class="stage-header">
-              <div class="stage-title-wrap">
-                <span class="stage-badge">Live Demo Specimen</span>
-                <span class="stage-heading" id="specimen-heading-title">Sample 1: Basic Latin</span>
-              </div>
-              <div id="font-status-indicator" class="active-font-indicator indicator-fallback">
-                <span>●</span>
-                <span id="font-status-text">Detecting active font...</span>
-              </div>
+        <!-- Serving & Loading IFT Diagram -->
+        <section id="how-it-works-section" class="gf-section" aria-labelledby="how-it-works-heading">
+          <h2 id="how-it-works-heading" class="gf-section-heading">Serving &amp; Loading IFT</h2>
+          <div class="diagram-card">
+            <div class="diagram-intro">
+              <p>
+                IFT has two main components: the <strong>encoder</strong> and the
+                <strong>client</strong>. Font hosts and developers encode their fonts into IFT by
+                running the standard font through the IFT encoder. When these fonts are served, web
+                pages look just as clean as the original, with a much lower network footprint.
+              </p>
+              <p>
+                As IFT is supported in more browsers, expect <strong>Google Fonts</strong> to
+                automatically serve the optimized IFT variants.
+              </p>
             </div>
 
-            <div class="stage-body">
-              <!-- Specimen Title Area -->
-              <div class="specimen-section">
-                <div class="specimen-label-row">
-                  <span class="specimen-label">Specimen Headline</span>
-                  <div style="display: flex; gap: 0.5rem; align-items: center;">
-                    <span id="title-font-detected" class="specimen-tag" style="color: var(--color-blue); font-weight: 600;">Font: detecting...</span>
-                    <span class="specimen-tag" id="title-tag">font-weight: 100</span>
+            <!-- Stage 1: Build / Encode -->
+            <div class="diagram-stage">
+              <div class="diagram-stage-header">
+                <span class="diagram-stage-num">1</span>
+                <div class="diagram-stage-heading-wrap">
+                  <div class="diagram-stage-title-row">
+                    <h3 class="diagram-stage-title">Encode &amp; Host Static Files</h3>
+                    <span class="diagram-role-badge">Font Hosts &amp; Developers</span>
+                  </div>
+                  <p class="diagram-stage-sub">
+                    Run the IFT encoder once at build time and serve the outputs from any static
+                    host or CDN.
+                  </p>
+                </div>
+              </div>
+
+              <div class="encode-flow" role="group" aria-label="IFT encoding pipeline">
+                <div class="diagram-node">
+                  <div class="diagram-node-eyebrow">Input</div>
+                  <div class="diagram-node-title">Source Font</div>
+                  <div class="diagram-file-chip"><code>Roboto.ttf</code></div>
+                  <div class="diagram-node-meta">Full glyphs, axes &amp; OpenType tables</div>
+                </div>
+
+                <div class="diagram-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 28 20" fill="none">
+                    <path
+                      d="M2 10H24M24 10L17.5 3.5M24 10L17.5 16.5"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+
+                <div class="diagram-node diagram-node-accent">
+                  <div class="diagram-node-eyebrow">Build Step</div>
+                  <div class="diagram-node-title">IFT Encoder</div>
+                  <div class="diagram-node-meta">
+                    Splits font into a small base file, patch map, and incremental patches
                   </div>
                 </div>
-                <h2 id="demo-title" class="specimen-title specimen-text font-mode-ift">
-                  <!-- Title inserted here -->
-                </h2>
-              </div>
 
-              <!-- Specimen Paragraph Area -->
-              <div class="specimen-section">
-                <div class="specimen-label-row">
-                  <span class="specimen-label">Specimen Body Text</span>
-                  <div style="display: flex; gap: 0.5rem; align-items: center;">
-                    <span id="para-font-detected" class="specimen-tag" style="color: var(--color-blue); font-weight: 600;">Font: detecting...</span>
-                    <span class="specimen-tag" id="paragraph-tag">font-weight: 400</span>
+                <div class="diagram-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 28 20" fill="none">
+                    <path
+                      d="M2 10H24M24 10L17.5 3.5M24 10L17.5 16.5"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+
+                <div class="diagram-node diagram-node-output">
+                  <div class="diagram-node-eyebrow">Static Host / CDN</div>
+                  <div class="diagram-node-title">Encoded Output</div>
+                  <div class="diagram-output-files">
+                    <div class="diagram-file-chip diagram-file-base">
+                      <code>font.woff2</code>
+                      <span>Base + patch map</span>
+                    </div>
+                    <div class="diagram-file-chip diagram-file-patch">
+                      <code>patches/p1.ift</code>
+                      <span>Patch</span>
+                    </div>
+                    <div class="diagram-file-chip diagram-file-patch">
+                      <code>patches/p2.ift</code>
+                      <span>Patch</span>
+                    </div>
+                    <div class="diagram-file-chip diagram-file-patch">
+                      <code>patches/p3.ift</code>
+                      <span>Patch</span>
+                    </div>
+                    <div class="diagram-file-more" aria-label="Additional patch files">
+                      <code>&hellip;</code>
+                    </div>
                   </div>
                 </div>
-                <div id="demo-paragraph" class="specimen-paragraph specimen-text font-mode-ift">
-                  <!-- Paragraph text inserted here -->
+              </div>
+            </div>
+
+            <!-- Stage 2: Browser Request & Incremental Patching -->
+            <div class="diagram-stage">
+              <div class="diagram-stage-header">
+                <span class="diagram-stage-num">2</span>
+                <div class="diagram-stage-heading-wrap">
+                  <div class="diagram-stage-title-row">
+                    <h3 class="diagram-stage-title">Declare in CSS &amp; Load Incrementally</h3>
+                    <span class="diagram-role-badge diagram-role-auto">
+                      Automatic in the Browser
+                    </span>
+                  </div>
+                  <p class="diagram-stage-sub">
+                    Point <code>@font-face</code> to <code>font.woff2</code> with
+                    <code>tech(incremental)</code> — the browser handles patch requests
+                    automatically for visitors.
+                  </p>
+                </div>
+              </div>
+
+              <div class="diagram-css-bar">
+                <span class="diagram-css-label">CSS</span>
+                <code
+                  >@font-face { font-family: "Roboto"; src: url("font.woff2") format("woff2")
+                  tech(incremental); }</code
+                >
+              </div>
+
+              <div class="runtime-flow" role="group" aria-label="Browser incremental font loading flow">
+                <div class="runtime-step">
+                  <div class="runtime-step-top">
+                    <span class="runtime-step-badge">Request 1</span>
+                    <span class="runtime-http-pill"><code>GET font.woff2</code></span>
+                  </div>
+                  <div class="diagram-node-title">Download Base Font</div>
+                  <p class="diagram-node-meta">
+                    Browser fetches the compact base <code>font.woff2</code> containing starter
+                    glyphs and the patch map.
+                  </p>
+                </div>
+
+                <div class="diagram-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 28 20" fill="none">
+                    <path
+                      d="M2 10H24M24 10L17.5 3.5M24 10L17.5 16.5"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+
+                <div class="runtime-step">
+                  <div class="runtime-step-top">
+                    <span class="runtime-step-badge">On Demand</span>
+                    <span class="runtime-http-pill"><code>GET patches/p2.ift</code></span>
+                  </div>
+                  <div class="diagram-node-title">Fetch Needed Patches</div>
+                  <p class="diagram-node-meta">
+                    Browser inspects the text, scripts, and axes on the page, looks up missing data
+                    in the patch map, and fetches only those patches.
+                  </p>
+                </div>
+
+                <div class="diagram-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 28 20" fill="none">
+                    <path
+                      d="M2 10H24M24 10L17.5 3.5M24 10L17.5 16.5"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+
+                <div class="runtime-step runtime-step-result">
+                  <div class="runtime-step-top">
+                    <span class="runtime-step-badge runtime-badge-green">Rendered</span>
+                    <span class="runtime-http-pill runtime-pill-green">Extended in place</span>
+                  </div>
+                  <div class="diagram-node-title">Patch &amp; Render Text</div>
+                  <p class="diagram-node-meta">
+                    Patches extend the font binary directly (preserving kerning &amp; shaping). As
+                    new text appears, only newly needed patches are fetched.
+                  </p>
                 </div>
               </div>
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
 
-        <!-- Technical Details & Transfer Metrics -->
-        <aside class="metrics-card">
-          <h3>Diagnostic &amp; Network Info</h3>
-          <div class="metrics-grid">
-            <div class="metric-box">
-              <div class="metric-title">Target Web Font</div>
-              <div class="metric-value" id="target-font-val">Roboto (tech(incremental))</div>
-              <div class="metric-sub" id="target-font-sub">Via hardcoded @font-face (fonts.gstatic.com)</div>
+        <!-- Demo: Compatibility, Known Limitations & Available Demos -->
+        <section id="demo-section" class="gf-section" aria-labelledby="demo-heading">
+          <h2 id="demo-heading" class="gf-section-heading">Demo</h2>
+          <div class="demo-subsections">
+            <!-- Browser Compatibility & IFT Status -->
+            <div id="compatibility-section" class="demo-subsection gf-section">
+              <h3 id="compatibility-heading" class="demo-subsection-heading">Compatibility</h3>
+              <div class="compatibility-card">
+                <p class="compat-browser-row">
+                  <span>Detected Browser:</span>
+                  <span id="detected-browser" class="compat-browser-pill">Detecting...</span>
+                </p>
+                <p id="ift-status" class="ift-status-banner" role="status">
+                  Checking browser IFT support...
+                </p>
+              </div>
             </div>
-            <div class="metric-box">
-              <div class="metric-title">Browser IFT Support</div>
-              <div class="metric-value" id="browser-support-val">Checking...</div>
-              <div class="metric-sub"><code>CSS.supports("font-tech(incremental)")</code></div>
+
+            <!-- Known Limitations -->
+            <div id="setup-limitations" class="demo-subsection gf-section">
+              <h3 id="limitations-heading" class="demo-subsection-heading">Known Limitations</h3>
+              <div id="limitations-container" class="limitations-card">
+                <!-- Dynamically populated from KNOWN_LIMITATIONS in js/setup.js -->
+              </div>
             </div>
-            <div class="metric-box">
-              <div class="metric-title">Currently Rendered As</div>
-              <div class="metric-value" id="rendered-as-val">— (Setup Page)</div>
-              <div class="metric-sub">Measured via canvas font-width ratio</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-title">IFT Bytes Transferred</div>
-              <div class="metric-value" id="ift-transfer-val">0 KB</div>
-              <div class="metric-sub" id="ift-transfer-sub">No font resources yet</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-title">Unicode Range Bytes Transferred</div>
-              <div class="metric-value" id="ur-transfer-val">0 KB</div>
-              <div class="metric-sub" id="ur-transfer-sub">No subsets fetched yet</div>
+
+            <!-- Available Font Demos -->
+            <div id="demos-section" class="demo-subsection gf-section">
+              <h3 id="demos-heading" class="demo-subsection-heading">Available Demos</h3>
+              <div id="demo-directory">
+                <!-- Dynamically populated from js/fonts.js -->
+              </div>
             </div>
           </div>
-        </aside>
+        </section>
+
+        <!-- Setup / Enable Instructions -->
+        <section id="setup-view" class="gf-section" aria-labelledby="setup-heading">
+          <h2 id="setup-heading" class="gf-section-heading">How to Enable IFT</h2>
+
+          <div class="setup-card">
+            <div class="setup-body">
+              <p id="setup-version-hint" class="setup-hint">
+                Enable the <strong>Incremental Font Transfer</strong> flag in Chrome 161 or newer
+                using the steps below.
+              </p>
+
+              <div id="setup-primary-slot">
+                <div id="setup-block-161" class="setup-steps-block">
+                  <h3 class="setup-subheading">Chrome 161 or Newer</h3>
+                  <ol class="setup-steps">
+                    <li>
+                      <div class="step-content">
+                        Open
+                        <span class="copy-code-wrap">
+                          <code>chrome://flags/#incremental-font-transfer</code>
+                          <button
+                            type="button"
+                            class="copy-chip"
+                            data-copy="chrome://flags/#incremental-font-transfer"
+                            aria-label="Copy chrome://flags/#incremental-font-transfer"
+                          >
+                            Copy
+                          </button>
+                        </span>
+                        in a new tab.
+                      </div>
+                    </li>
+                    <li>
+                      <div class="step-content">
+                        Change <strong>Incremental Font Transfer</strong> to <strong>Enabled</strong>.
+                      </div>
+                    </li>
+                    <li>
+                      <div class="step-content">Click <strong>Relaunch</strong> to restart Chrome.</div>
+                    </li>
+                    <li>
+                      <div class="step-content">
+                        Return to this page — Compatibility above will report that IFT is enabled.
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+
+              <details id="setup-alt-version" class="setup-alt-details">
+                <summary id="setup-alt-summary">Using Chrome 159–160?</summary>
+                <div id="setup-alt-slot" class="setup-alt-body">
+                  <div id="setup-block-159" class="setup-steps-block">
+                    <h3 class="setup-subheading">Chrome 159–160</h3>
+                    <ol class="setup-steps">
+                      <li>
+                        <div class="step-content">
+                          Open
+                          <span class="copy-code-wrap">
+                            <code>chrome://flags/#enable-experimental-web-platform-features</code>
+                            <button
+                              type="button"
+                              class="copy-chip"
+                              data-copy="chrome://flags/#enable-experimental-web-platform-features"
+                              aria-label="Copy chrome://flags/#enable-experimental-web-platform-features"
+                            >
+                              Copy
+                            </button>
+                          </span>
+                          in a new tab.
+                        </div>
+                      </li>
+                      <li>
+                        <div class="step-content">
+                          Change <strong>Experimental Web Platform features</strong> to
+                          <strong>Enabled</strong>.
+                        </div>
+                      </li>
+                      <li>
+                        <div class="step-content">Click <strong>Relaunch</strong> to restart Chrome.</div>
+                      </li>
+                      <li>
+                        <div class="step-content">
+                          Return to this page — Compatibility above will report that IFT is enabled.
+                        </div>
+                      </li>
+                    </ol>
+                    <p class="setup-note">
+                      <strong>When you&rsquo;re done:</strong> Set
+                      <strong>Experimental Web Platform features</strong> back to
+                      <strong>Default</strong> and relaunch, since that flag turns on all
+                      experimental Chromium web platform features across every site.
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <p class="setup-note setup-note-last">
+                <strong>Tip:</strong> Even without the flag enabled, you can still explore
+                <strong>Unicode Range Subset</strong> mode inside any demo. In IFT mode without
+                browser support, specimens fall back to your system font and the stage indicator
+                will report that the fallback is active.
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
-
-    <script src="app.js"></script>
   </body>
 </html>
